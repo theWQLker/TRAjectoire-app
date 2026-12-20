@@ -88,7 +88,7 @@ async function main() {
   // silent. React splits text nodes with <!-- --> markers: strip them first.
   const text = textOnlyFull(html);
   const heading = /(\d+) directions? pour vous/.exec(text);
-  const fallback = text.includes("ne dessinent pas encore une direction nette");
+  const fallback = text.includes("Vos réponses vont dans plusieurs sens");
   check("#3 directions first: counted heading or the 0-direction fallback", Boolean(heading) || fallback,
     heading ? `"${heading[0]}"` : fallback ? "fallback line" : "neither found");
   const others = /Autres pistes à explorer\s*\(\s*(\d+)\s*\)/.exec(text);

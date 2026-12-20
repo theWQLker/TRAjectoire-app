@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { getOfferSource, type Offer } from "@/lib/offers";
 import { AdCard } from "@/components/AdCard";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PageBand } from "@/components/PageBand";
 import { ADS_LISTED, coverageDisclosure, marketScopeLine } from "@/lib/ui";
 import { directionHref, findDirection, loadResults } from "../../display";
 
@@ -86,32 +86,33 @@ export default async function ReceiptsPage({
   return (
     <div className="flex min-h-full flex-col">
       <SiteHeader
-        right={
-          <Link href={backHref} className="inline-flex min-h-11 items-center gap-1.5 text-blue hover:underline">
-            <ArrowLeft size={15} strokeWidth={1.5} />
-            {d ? "Retour à la direction" : "Retour aux directions"}
+        left={
+          <Link href={backHref} className="inline-flex min-h-11 items-center text-sm font-medium text-on-field hover:underline">
+            {d ? "← Retour à la direction" : "← Retour aux directions"}
           </Link>
         }
       />
+      <PageBand
+        kicker={d?.title}
+        title={heading}
+        lead={`${filtered.length} sur ${all.length} annonce${all.length === 1 ? "" : "s"}, les plus récentes d'abord`}
+      />
 
-      <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-12">
-        <header className="mb-8 space-y-1">
-          {d && <p className="text-sm text-muted">{d.title}</p>}
-          <h1 className="font-serif text-[28px] leading-tight text-navy">{heading}</h1>
-          <p className="text-sm text-muted">
-            {filtered.length} sur {all.length} annonce{all.length === 1 ? "" : "s"}, les plus récentes d&apos;abord
-          </p>
-          <p className="text-xs text-muted">{marketScopeLine(coverage)}</p>
-          {disclosure && <p className="text-xs text-muted">{disclosure}</p>}
-        </header>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        <div className="max-w-2xl">
+          <div className="mb-6 space-y-1 text-xs text-muted">
+            <p>{marketScopeLine(coverage)}</p>
+            {disclosure && <p>{disclosure}</p>}
+          </div>
 
-        <ul className="space-y-4">
-          {filtered.map((o) => (
-            <li key={o.id}>
-              <AdCard offer={o} pourquoi={pourquoi} />
-            </li>
-          ))}
-        </ul>
+          <ul className="space-y-4">
+            {filtered.map((o) => (
+              <li key={o.id}>
+                <AdCard offer={o} pourquoi={pourquoi} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </main>
     </div>
   );

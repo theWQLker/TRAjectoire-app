@@ -38,12 +38,23 @@ export const COPY = {
   copyTitle: "Intitulés à copier pour votre recherche",
   copyButton: "Copier",
   copied: "Copié",
-  ftLink: "Voir les offres actuelles sur francetravail.fr",
+  /** The open card's one primary action: the live France Travail searches of its starter roles. */
+  offersButton: "Voir les offres de ces métiers",
+  copyLink: "Copier les intitulés",
   skillNamed: "À ajouter, souvent demandé dans les annonces : ",
   /** One line per card (or list) holding an À portée role with no nameable skill (decision 4). */
   skillUnknownCard: "Certains de ces métiers demandent des compétences en plus, pas encore identifiables.",
-  noDirection: "Vos réponses ne dessinent pas encore une direction nette. Voici les métiers les plus proches.",
-  addSeed: "Ajouter ce que vous avez déjà fait",
+  /** Title band (bleu nuit redesign, George 2026-12-20). */
+  bandLead: "Tirées de vos réponses, chacune avec des métiers et leurs offres en ligne. Ce n'est pas un verdict.",
+  bandTitleSample: (n: number) => `Exemple : ${n} direction${n === 1 ? "" : "s"}`,
+  bandLeadSample: "Ce que Trajectoire montre après le questionnaire.",
+  sampleNotice: "Ceci est un exemple.",
+  sampleButton: "Faire le questionnaire",
+  noDirectionTitle: "Vos réponses vont dans plusieurs sens",
+  noDirection: "Pas assez pour une direction nette. Voici les métiers les plus proches de vos réponses, chacun avec ses offres.",
+  seedBlockTitle: "Pour une direction plus nette",
+  seedBlockText: "Indiquez les domaines où vous avez déjà travaillé. Une seule étape, vos réponses sont gardées.",
+  addSeed: "Ajouter mes expériences",
   feedbackPrompt: "Ces directions vous parlent ? Dites-le-nous en 2 minutes.",
   feedbackButton: "Donner mon avis",
   /** Why line: the direction rests on every quote shown above. */
@@ -82,6 +93,8 @@ export type DirectionCardView = {
   capacity: string;
   tag: { kind: "revelee" | "continuite"; text: string } | null;
   name: string;
+  /** The verbatim answers behind this direction (a subset of ResultsView.quotes). */
+  quotes: string[];
   why: string | null;
   /** The closed card's line: "20 métiers, dont …". */
   summary: string;
@@ -96,12 +109,15 @@ export type DirectionCardView = {
 };
 
 export type ResultsView = {
-  /** Verbatim options behind the shown directions; empty → the section is not shown. */
+  /** Verbatim options behind the shown directions (each card shows its own; the why lines count against these). */
   quotes: string[];
   /** In the quotes' place when directions are shown and none rests on an answer. */
   answersNote: string | null;
+  /** The band h1 when directions are shown (« N directions pour vous », or « Exemple : N directions »). */
   heading: string | null;
-  fallback: { text: string; seedHref: string | null } | null;
+  /** The band lead under it. */
+  lead: string | null;
+  fallback: { title: string; text: string; seedHref: string | null } | null;
   directions: DirectionCardView[];
   /** label is null when only the faible count is left: no « (0) » link, the count line stays. */
   others: { label: string | null; rows: RoleRow[]; skillNote: string | null; faible: string | null; open: boolean } | null;
@@ -184,6 +200,8 @@ export type ViewInput = {
   roleHref: (romeCode: string) => string;
   /** Where "Ajouter ce que vous avez déjà fait" goes (the quiz's seed step). */
   seedHref: string;
+  /** The demo profile (no session): never « pour vous » (bleu nuit redesign, screen 7). */
+  sample?: boolean;
 };
 
 export function buildResultsView(v: ViewInput): ResultsView {
@@ -238,6 +256,7 @@ export function buildResultsView(v: ViewInput): ResultsView {
             ? { kind: "continuite", text: COPY.tagContinuite }
             : null,
       name: d.name,
+      quotes: d.answers.map((a) => `« ${a.option} »`).filter((q, j, all) => all.indexOf(q) === j),
       why: whyLine(d, quotes.length, seed),
       summary: `${members.length} métier${members.length === 1 ? "" : "s"}, dont ${members[0].title}`,
       open: i === 0,
@@ -256,8 +275,12 @@ export function buildResultsView(v: ViewInput): ResultsView {
   return {
     quotes,
     answersNote: n > 0 && quotes.length === 0 && v.directions.seeded ? COPY.noAnswerDirection : null,
-    heading: n > 0 ? `${n} direction${n === 1 ? "" : "s"} pour vous` : null,
-    fallback: n === 0 ? { text: COPY.noDirection, seedHref: v.directions.seeded ? null : v.seedHref } : null,
+    heading: n > 0 ? (v.sample ? COPY.bandTitleSample(n) : `${n} direction${n === 1 ? "" : "s"} pour vous`) : null,
+    lead: n > 0 ? (v.sample ? COPY.bandLeadSample : COPY.bandLead) : null,
+    fallback:
+      n === 0
+        ? { title: COPY.noDirectionTitle, text: COPY.noDirection, seedHref: v.directions.seeded ? null : v.seedHref }
+        : null,
     directions: cards,
     others:
       others.length > 0 || faible > 0
@@ -279,11 +302,14 @@ export function viewStrings(view: ResultsView): string[] {
     ...(view.quotes.length ? [COPY.quotesTitle, ...view.quotes] : []),
     view.answersNote,
     view.heading,
+    view.lead,
+    view.fallback?.title,
     view.fallback?.text,
-    view.fallback?.seedHref ? COPY.addSeed : null,
+    ...(view.fallback?.seedHref ? [COPY.seedBlockTitle, COPY.seedBlockText, COPY.addSeed] : []),
     ...view.directions.flatMap((c) => [
       c.tag?.text,
       c.name,
+      ...c.quotes,
       c.why,
       c.summary,
       ...rows(c.roles),
@@ -291,7 +317,8 @@ export function viewStrings(view: ResultsView): string[] {
       c.moreLabel,
       c.skillNote,
       ...c.copyTitles,
-      COPY.ftLink,
+      COPY.offersButton,
+      ...(c.copyTitles.length ? [COPY.copyLink] : []),
       ...c.ftLinks.map((l) => l.label),
     ]),
     view.others?.label,

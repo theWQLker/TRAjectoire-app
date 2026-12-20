@@ -1,4 +1,4 @@
-import { MapPin, CalendarCheck, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type { Offer } from "@/lib/offers";
 import { cleanOfferTitle, offerUrl } from "@/lib/offers/offer";
 import { deptName } from "@/lib/ui";
@@ -43,15 +43,9 @@ export function AdCard({
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
         {/* The cache keeps the département, not the commune: say only that. */}
         {(offer.lieuTravail.libelle || offer.lieuTravail.departement) && (
-          <span className="inline-flex items-center gap-1">
-            <MapPin size={14} strokeWidth={1.5} />
-            {offer.lieuTravail.libelle || deptName(offer.lieuTravail.departement)}
-          </span>
+          <span>{offer.lieuTravail.libelle || deptName(offer.lieuTravail.departement)}</span>
         )}
-        <span className="inline-flex items-center gap-1">
-          <CalendarCheck size={14} strokeWidth={1.5} />
-          Publiée le {frDate(offer.dateCreation)}
-        </span>
+        <span>Publiée le {frDate(offer.dateCreation)}</span>
       </div>
 
       {offer.competences.length > 0 && (
@@ -59,7 +53,7 @@ export function AdCard({
           {offer.competences.slice(0, 6).map((c) => (
             <span
               key={c.code}
-              className="rounded-full bg-blue-soft px-2 py-0.5 text-xs text-text"
+              className="rounded-full bg-step px-2 py-0.5 text-xs text-navy"
             >
               {c.libelle}
             </span>

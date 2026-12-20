@@ -21,14 +21,14 @@ export function CopyTitles({ titles, label, copiedLabel }: { titles: string[]; l
   return (
     <div className="flex flex-wrap gap-1.5">
       {titles.map((t) => (
-        <span key={t} className="rounded-md bg-continuite-soft px-2 py-1 text-xs text-continuite">
+        <span key={t} className="rounded-md bg-step px-2 py-1 text-xs text-navy">
           {t}
         </span>
       ))}
       <button
         type="button"
         onClick={copy}
-        className="min-h-8 rounded-md border border-text/60 bg-surface px-2.5 text-xs text-navy hover:border-navy"
+        className="min-h-8 px-1 text-sm font-medium text-blue hover:underline"
       >
         <span aria-live="polite">{copied ? copiedLabel : label}</span>
       </button>

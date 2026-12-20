@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, MessageSquare } from "lucide-react";
 import { submitFeedback } from "./feedback-actions";
 
 /**
@@ -84,11 +83,8 @@ export function FeedbackForm({ sessionId }: { sessionId: string }) {
 
   if (status === "done") {
     return (
-      <section className="rounded-card border border-border bg-surface p-6">
-        <div className="flex items-center gap-2.5 text-green">
-          <CheckCircle2 size={18} strokeWidth={2} />
-          <p className="text-sm font-medium">Merci, votre retour a bien été enregistré.</p>
-        </div>
+      <section className="rounded-card bg-step p-5">
+        <p className="text-sm font-medium text-navy">Merci, votre retour a bien été enregistré.</p>
       </section>
     );
   }
@@ -122,12 +118,9 @@ export function FeedbackForm({ sessionId }: { sessionId: string }) {
   const hasAnswer = Object.entries(answers).some(([, v]) => v !== "");
 
   return (
-    <section className="rounded-card border border-border bg-surface p-6">
+    <section className="rounded-card bg-step p-5 sm:p-6">
       <div className="mb-6 space-y-1">
-        <div className="flex items-center gap-2.5">
-          <MessageSquare size={18} strokeWidth={1.75} className="text-blue" />
-          <h2 className="font-serif text-xl text-navy">Votre avis</h2>
-        </div>
+        <h2 className="font-serif text-xl font-semibold text-navy">Votre avis</h2>
         <p className="text-sm text-muted">
           Quelques questions rapides pour améliorer l&apos;outil. Anonyme, et les
           champs libres sont facultatifs.
@@ -137,7 +130,7 @@ export function FeedbackForm({ sessionId }: { sessionId: string }) {
       <form action={onSubmit} className="space-y-8">
         {SECTIONS.map((section) => (
           <div key={section.title} className="space-y-5">
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">
+            <h3 className="text-sm font-semibold text-navy">
               {section.title}
             </h3>
             {section.questions.map((q) => (
@@ -149,7 +142,7 @@ export function FeedbackForm({ sessionId }: { sessionId: string }) {
                     placeholder={q.placeholder}
                     value={answers[q.id] ?? ""}
                     onChange={(e) => set(q.id, e.target.value)}
-                    className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text placeholder:text-muted focus:border-blue focus:outline-none"
+                    className="w-full rounded-btn border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-muted focus:border-blue focus:outline-none"
                   />
                 ) : q.kind === "yes_which" ? (
                   <div className="space-y-2">
@@ -164,7 +157,7 @@ export function FeedbackForm({ sessionId }: { sessionId: string }) {
                             aria-pressed={selected}
                             className={
                               "min-h-11 rounded-full border px-4 text-sm transition-colors " +
-                              (selected ? "border-blue bg-blue text-white" : "border-border text-text hover:border-blue")
+                              (selected ? "border-blue bg-blue text-white" : "border-border bg-surface text-text hover:border-blue")
                             }
                           >
                             {opt.label}
@@ -180,7 +173,7 @@ export function FeedbackForm({ sessionId }: { sessionId: string }) {
                           placeholder="Facultatif"
                           value={answers[whichKey(q.id)] ?? ""}
                           onChange={(e) => set(whichKey(q.id), e.target.value)}
-                          className="min-h-11 w-full rounded-lg border border-border bg-bg px-3 text-base text-text placeholder:text-muted focus:border-blue focus:outline-none"
+                          className="min-h-11 w-full rounded-btn border border-border bg-surface px-3 text-base text-text placeholder:text-muted focus:border-blue focus:outline-none"
                         />
                       </label>
                     )}
@@ -199,7 +192,7 @@ export function FeedbackForm({ sessionId }: { sessionId: string }) {
                             "min-h-11 rounded-full border px-4 text-sm transition-colors " +
                             (selected
                               ? "border-blue bg-blue text-white"
-                              : "border-border text-text hover:border-blue")
+                              : "border-border bg-surface text-text hover:border-blue")
                           }
                         >
                           {opt.label}
@@ -213,7 +206,7 @@ export function FeedbackForm({ sessionId }: { sessionId: string }) {
           </div>
         ))}
 
-        {error && <p className="text-xs text-red-600">{error}</p>}
+        {error && <p className="text-xs text-faible">{error}</p>}
 
         {/* RGPD notice — placed at the point of consent, right above the button,
             because submit IS the consent and the notice must be seen there. */}
@@ -225,7 +218,7 @@ export function FeedbackForm({ sessionId }: { sessionId: string }) {
           <button
             type="submit"
             disabled={status === "sending" || !hasAnswer}
-            className="min-h-11 rounded-full bg-navy px-5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="min-h-11 rounded-btn bg-blue px-5 text-sm font-semibold text-white transition-colors hover:bg-blue/90 disabled:opacity-40"
           >
             {status === "sending" ? "Envoi…" : "Envoyer mon avis"}
           </button>
