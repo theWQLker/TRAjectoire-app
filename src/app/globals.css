@@ -7,29 +7,40 @@
  * (bg-surface, text-navy, border-border, …) — never a hardcoded hex.
  */
 :root {
-  --bg: #fbfbfc; /* warm off-white page */
+  /* Bleu nuit, 60/30/10 (DESIGN_SPEC_BLEU_NUIT.md §1). */
+  --bg: #f6f5f1; /* papier, 60 % */
+  --field: #1a2b4a; /* bleu nuit, 30 %: header bar, title bands, quiz progress */
+  --on-field: #ffffff; /* headings and links on --field */
+  --on-field-2: #c9d3e6; /* body text on --field */
+  --step: #ecebe5; /* block ground instead of borders */
   --surface: #ffffff;
-  --border: #e9ebef; /* thin 1px */
-  --navy: #1a2b4a; /* headings, primary text */
-  --text: #475068; /* body */
-  --muted: #8a93a6; /* captions */
-  --blue: #2563eb; /* primary action */
-  --blue-soft: #eff4ff; /* selected / info bg */
-  --green: #16a34a; /* signal fort, success */
+  --border: #e2e0d8; /* row dividers inside a card only */
+  --navy: #1a2b4a; /* ink: headings, strong text on paper */
+  --text: #3a4259; /* body */
+  --muted: #5f6779; /* secondary text on paper, 5.4:1 on --bg */
+  --blue: #2563eb; /* things you tap, 10 %. Never on --field */
+  --blue-soft: #eef3ff; /* selected state */
+  /* Signal colours: the signal only (and the existing warning lines for faible). */
+  --fort: #166534;
+  --moyen: #8a4b06;
+  --faible: #9a3412;
+  /* Legacy names kept so untouched files still resolve; mapped onto the signal set. */
+  --green: #166534;
   --green-soft: #ecfdf3;
-  --orange: #ea7317; /* constraints, warnings, signal faible */
-  --orange-soft: #fff4e8;
-  --amber: #b45309; /* signal moyen text (paired w/ amber-soft) */
-  --amber-soft: #fff8eb; /* signal moyen bg */
-  /* Direction tags and quoted answers (approved P5 mockup, 2026-11-22). */
-  --revelee: #085041;
-  --revelee-soft: #e1f5ee;
-  --continuite: #444441;
-  --continuite-soft: #f1efe8;
-  --quote: #1d9e75;
+  --orange: #9a3412;
+  --orange-soft: #fbeee6;
+  --amber: #8a4b06;
+  --amber-soft: #fff8eb;
+  /* Direction tags and quoted answers (P5 mockup): ink only now, no decorative colour. */
+  --revelee: #1a2b4a;
+  --revelee-soft: #ecebe5;
+  --continuite: #1a2b4a;
+  --continuite-soft: #ecebe5;
+  --quote: #1a2b4a;
 
-  --radius: 10px; /* rounded cards — flattened from 12 for a less product-y feel */
-  --radius-lg: 12px; /* hero / feature panels only */
+  --radius: 10px;
+  --radius-lg: 12px;
+  --radius-btn: 6px;
 }
 
 /*
@@ -40,6 +51,13 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-field: var(--field);
+  --color-on-field: var(--on-field);
+  --color-on-field-2: var(--on-field-2);
+  --color-step: var(--step);
+  --color-fort: var(--fort);
+  --color-moyen: var(--moyen);
+  --color-faible: var(--faible);
   --color-border: var(--border);
   --color-navy: var(--navy);
   --color-text: var(--text);
@@ -60,6 +78,7 @@
 
   --radius-card: var(--radius);
   --radius-lg: var(--radius-lg);
+  --radius-btn: var(--radius-btn);
 
   /* Inter = body sans; Source Serif 4 = hero + page titles only. */
   --font-sans: var(--font-inter);
@@ -84,6 +103,6 @@ h2,
 h3,
 h4 {
   color: var(--navy);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.25;
 }
