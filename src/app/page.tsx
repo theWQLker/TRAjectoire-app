@@ -1,108 +1,89 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  ShieldCheck,
-  ClipboardCheck,
-  BarChart3,
-  Signpost,
-} from "lucide-react";
-import { NOT_A_VERDICT } from "@/lib/ui";
+import { CATEGORIES } from "../../config/quiz";
+import { QUIZ_PAGES } from "@/app/quiz/pages";
 import { SiteHeader } from "@/components/SiteHeader";
-import { IconCircle } from "@/components/IconCircle";
+import { PageBand } from "@/components/PageBand";
 
 /**
- * Landing — surface 1. Mockup composition (hero + method card + footer), honest
- * content only: NO invented market stats, NO auth, NO dual front doors (the
- * domain-exploration path doesn't exist). One real CTA into the quiz. The method
- * card explains the CROSSING, it makes no numeric claim.
+ * Home (DESIGN_SPEC_BLEU_NUIT.md §4, screens 1 and 2). One action into the
+ * quiz, the length announced before starting, a plain three-item « how it
+ * works » panel. Honest content only: no invented number, no auth. The two
+ * counts below come from the quiz config, never typed.
  */
+
+/** Required questions: the scenes (quick-picks are optional). */
+const QUESTION_COUNT = CATEGORIES.reduce((n, c) => n + c.scenes.length, 0);
+const PAGE_COUNT = QUIZ_PAGES.length;
+
+const FACTS = [
+  `${QUESTION_COUNT} questions`,
+  `${PAGE_COUNT} pages`,
+  "Sans compte",
+  "Reprise possible",
+];
+
+const HOW = [
+  { t: "Vos preuves", d: "Emploi, stage, bénévolat : ce que vous avez vraiment fait." },
+  { t: "Le marché", d: "Les offres en ligne, croisées avec votre profil." },
+  { t: "Les issues", d: "Des directions et des métiers, pas un score. Vous gardez la décision." },
+];
+
 export default function Landing() {
   return (
     <div className="flex min-h-full flex-col">
-      <SiteHeader />
+      <SiteHeader right={<Link href="/quiz" className="inline-flex min-h-11 items-center">Commencer</Link>} />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-16">
-        <div className="grid items-start gap-10 md:grid-cols-2">
-          {/* Hero */}
+      <PageBand
+        size="hero"
+        title={
+          <>
+            <span className="sm:block">Vos preuves,</span> face au marché.
+          </>
+        }
+        lead="Un questionnaire sur ce que vous avez réellement fait. Trajectoire en tire des métiers, chacun relié aux offres France Travail de votre zone."
+      >
+        <ul className="mt-5 flex flex-wrap gap-1.5 sm:mt-6">
+          {FACTS.map((f) => (
+            <li key={f} className="rounded bg-white/12 px-2.5 py-1 text-sm text-on-field sm:px-3 sm:py-1.5 sm:text-base">
+              {f}
+            </li>
+          ))}
+        </ul>
+      </PageBand>
+
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 sm:py-12">
+        <div className="grid items-start gap-8 md:grid-cols-[1.35fr_1fr] md:gap-16">
           <div>
-            <h1 className="font-serif text-[clamp(2rem,5vw,2.75rem)] leading-[1.15] text-navy">
-              Un miroir de réalité pour choisir une direction professionnelle en
-              France.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-text">
-              Trajectoire part de ce que vous avez réellement fait, le croise
-              avec les offres réelles du marché, et vous montre des directions.
-              Chaque métier proposé renvoie aux offres France Travail en ligne
-              pour votre zone.
+            <Link
+              href="/quiz"
+              className="flex min-h-11 w-full items-center justify-center rounded-btn bg-blue px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-blue/90 sm:inline-flex sm:w-auto sm:text-lg"
+            >
+              Commencer
+            </Link>
+            <p className="mt-3 text-sm text-muted sm:text-base">
+              Vous pouvez quitter et reprendre sur cet appareil.
             </p>
-
-            <p className="mt-6 inline-flex items-center gap-2 text-text">
-              <ShieldCheck size={18} strokeWidth={1.5} className="text-green" />
-              <span className="font-medium text-navy">{NOT_A_VERDICT}</span>
-            </p>
-
-            <div className="mt-10">
-              <Link
-                href="/quiz"
-                className="group inline-flex items-center gap-2 rounded-card bg-blue px-6 py-3 font-medium text-white transition-colors hover:bg-[#1d4ed8]"
-              >
-                Commencer l&apos;analyse
-                <ArrowRight
-                  size={18}
-                  strokeWidth={1.5}
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
-              </Link>
-            </div>
           </div>
 
-          {/* Honest method card — explains the crossing, no numeric claim. */}
-          <aside className="rounded-[var(--radius-lg)] border border-border bg-surface p-6">
-            <h2 className="font-serif text-lg text-navy">Comment ça marche</h2>
-            <p className="mt-1 text-sm text-muted">
-              Un croisement, pas un score. Trois entrées, une lecture honnête.
-            </p>
-            <ul className="mt-5 space-y-4">
-              {(
-                [
-                  {
-                    icon: ClipboardCheck,
-                    tint: "green",
-                    t: "Vos preuves",
-                    d: "Ce que vous avez réellement fait : compétences et expériences concrètes.",
-                  },
-                  {
-                    icon: BarChart3,
-                    tint: "blue",
-                    t: "Le marché",
-                    d: "Les offres d'emploi réelles, croisées avec votre profil.",
-                  },
-                  {
-                    icon: Signpost,
-                    tint: "orange",
-                    t: "Les issues",
-                    d: "Des directions concrètes, chaque métier relié aux offres en ligne.",
-                  },
-                ] as const
-              ).map(({ icon, tint, t, d }) => (
-                <li key={t} className="flex gap-3">
-                  <IconCircle icon={icon} tint={tint} />
-                  <div>
-                    <p className="text-sm font-medium text-navy">{t}</p>
-                    <p className="text-sm text-text">{d}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </aside>
+          <ul className="divide-y divide-border rounded-[var(--radius-lg)] bg-step px-5 py-1 sm:px-7">
+            {HOW.map(({ t, d }) => (
+              <li key={t} className="py-4 sm:py-5">
+                <h2 className="font-serif text-lg text-navy sm:text-xl">{t}</h2>
+                <p className="mt-0.5 text-[15px] text-text sm:text-base">{d}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </main>
 
       <footer className="border-t border-border">
-        <div className="mx-auto max-w-5xl px-6 py-8 text-sm text-muted">
-          Trajectoire ne produit aucun score de compatibilité. Chaque métier
-          proposé renvoie aux offres France Travail en ligne. Vous décidez par
-          vous-même.
+        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-6 text-sm text-muted sm:px-6 sm:py-8 md:flex-row md:justify-between md:gap-8">
+          <p>
+            Trajectoire ne produit aucun score de compatibilité. Chaque métier
+            proposé renvoie aux offres France Travail en ligne. Vous décidez par
+            vous-même.
+          </p>
+          <p className="shrink-0">Source : France Travail, ROME</p>
         </div>
       </footer>
     </div>
