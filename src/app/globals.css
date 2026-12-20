@@ -96,13 +96,16 @@ body {
 
 /*
  * Serif is opt-in via .font-serif (applied only on hero + page titles).
- * Headings default to navy and never exceed weight 500 (spec: no 700).
+ * Headings default to navy at weight 600 (DESIGN_SPEC_BLEU_NUIT.md §2).
  */
-h1,
-h2,
-h3,
-h4 {
-  color: var(--navy);
-  font-weight: 600;
-  line-height: 1.25;
+/* In the base layer so utilities (text-on-field on the bleu nuit band) win. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--navy);
+    font-weight: 600;
+    line-height: 1.25;
+  }
 }
