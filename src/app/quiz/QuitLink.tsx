@@ -32,7 +32,7 @@ export function QuitLink() {
       onClick={(e) => {
         if (!saves && answered > 0 && !window.confirm(QUIT_WARNING)) e.preventDefault();
       }}
-      className="inline-flex min-h-11 items-center gap-1.5 text-muted hover:text-navy"
+      className="inline-flex min-h-11 items-center gap-1.5 text-on-field hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-field"
     >
       <ArrowLeft size={15} strokeWidth={1.5} />
       {saves ? QUIT_SAVE : QUIT_ONLY}

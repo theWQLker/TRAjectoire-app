@@ -51,7 +51,9 @@ import { FAMILIES, type Family } from "../../../config/families";
  * config-driven, single-source-of-truth pattern of the rest of the flow.
  */
 
-/** One icon per family (display only). */
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue";
+
+/** One icon per family (display only): functional pictograms, ink, never tinted. */
 const FAMILY_ICONS: Record<string, LucideIcon> = {
   admin: Briefcase,
   agriculture: Sprout,
@@ -216,10 +218,11 @@ export function SeedStep({
         onClick={() => toggleFamily(fam.id)}
         aria-pressed={isOn}
         className={[
-          "relative flex min-h-[84px] flex-col items-start gap-2 rounded-lg text-left transition-colors",
+          "relative flex min-h-[84px] flex-col items-start gap-2 rounded-card text-left transition-colors",
+          FOCUS,
           isOn
             ? "border-2 border-blue bg-blue-soft p-[11px]"
-            : "border border-border bg-surface p-3 hover:border-blue/40",
+            : "border border-border bg-surface p-3 hover:border-blue/60",
         ].join(" ")}
       >
         {isOn && (
@@ -230,7 +233,7 @@ export function SeedStep({
             <Check size={11} strokeWidth={3.5} />
           </span>
         )}
-        <Icon size={24} strokeWidth={1.8} aria-hidden className={isOn ? "text-blue" : "text-text"} />
+        <Icon size={24} strokeWidth={1.8} aria-hidden className="text-navy" />
         <span className="line-clamp-2 text-[15px] leading-[1.3] text-navy">{fam.label}</span>
       </button>
     );
@@ -246,7 +249,7 @@ export function SeedStep({
         key={`depths-${fam.id}`}
         role="group"
         aria-labelledby={headingId}
-        className="col-span-2 space-y-3 rounded-lg border border-blue/40 bg-surface p-4"
+        className="col-span-2 space-y-3 rounded-card border border-border bg-surface p-4"
       >
         <p id={headingId} className="text-sm font-medium text-navy">
           {fam.label}
@@ -261,17 +264,18 @@ export function SeedStep({
                 onClick={() => toggleDepth(fam.id, d.id)}
                 aria-pressed={on}
                 className={[
-                  "inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3.5 text-left text-sm transition-colors",
-                  on ? "border-blue bg-blue-soft text-navy" : "border-border text-text hover:border-blue/40",
+                  "inline-flex min-h-11 items-center gap-1.5 rounded-btn border px-3.5 text-left text-sm transition-colors",
+                  FOCUS,
+                  on ? "border-blue bg-blue-soft text-navy" : "border-border bg-surface text-text hover:border-blue/60",
                 ].join(" ")}
               >
-                {on && <Check size={14} strokeWidth={2.5} className="shrink-0 text-blue" />}
+                {on && <Check size={14} strokeWidth={2.5} className="shrink-0 text-blue" aria-hidden />}
                 {d.label}
               </button>
             );
           })}
         </div>
-        {fam.depths.length > 1 && <p className="text-xs text-muted">Plusieurs sous-domaines possibles.</p>}
+        {fam.depths.length > 1 && <p className="text-[13px] text-muted">Plusieurs sous-domaines possibles.</p>}
 
         {/* OPT-IN job-level exclusion — one panel PER picked depth. Lists that
             niche's member jobs ONLY. Marking "pas pour moi" shapes the seed;
@@ -290,10 +294,11 @@ export function SeedStep({
                   onClick={() => setRefineOpen((r) => ({ ...r, [pick]: !r[pick] }))}
                   aria-expanded={open}
                   className={[
-                    "inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3 text-left text-xs transition-colors",
+                    "inline-flex min-h-11 items-center gap-1.5 rounded-btn border px-3 text-left text-[13px] transition-colors",
+                    FOCUS,
                     rejected.size > 0
-                      ? "border-orange/50 bg-orange-soft/50 text-orange hover:border-orange"
-                      : "border-border text-text hover:border-blue/40",
+                      ? "border-navy/40 bg-step text-navy hover:border-blue/60"
+                      : "border-border text-text hover:border-blue/60",
                   ].join(" ")}
                 >
                   {open ? (
@@ -306,7 +311,7 @@ export function SeedStep({
                 </button>
                 {open && (
                   <div className="mt-3 space-y-2">
-                    <p className="text-xs text-muted">
+                    <p className="text-[13px] text-muted">
                       Facultatif. Cochez ceux qui ne sont pas pour vous : on
                       s&apos;appuiera moins dessus. (Si votre profil y colle
                       fort, ils réapparaîtront, signalés.)
@@ -321,10 +326,11 @@ export function SeedStep({
                             onClick={() => toggleReject(pick, m.romeCode)}
                             aria-pressed={off}
                             className={[
-                              "min-h-11 rounded-lg border px-3 text-left text-xs transition-colors",
+                              "min-h-11 rounded-btn border px-3 text-left text-[13px] transition-colors",
+                              FOCUS,
                               off
-                                ? "border-orange bg-orange-soft text-orange line-through"
-                                : "border-border text-text hover:border-blue/40",
+                                ? "border-navy/40 bg-step text-muted line-through"
+                                : "border-border bg-surface text-text hover:border-blue/60",
                             ].join(" ")}
                           >
                             {m.title}
@@ -344,7 +350,7 @@ export function SeedStep({
   return (
     <section className="space-y-4">
       <div className="space-y-2">
-        <h1 className="font-serif text-[26px] leading-tight text-navy sm:text-[32px]">
+        <h1 className="font-serif text-[26px] font-semibold leading-tight tracking-[-0.02em] text-navy sm:text-[32px]">
           Qu&apos;avez-vous concrètement fait ?
         </h1>
         <p className="max-w-xl text-text">
@@ -375,7 +381,7 @@ export function SeedStep({
           <button
             type="button"
             onClick={onSkip}
-            className="inline-flex min-h-11 items-center rounded-card border border-blue bg-surface px-4 text-base font-medium text-blue transition-colors hover:bg-blue-soft"
+            className={`inline-flex min-h-11 items-center rounded-btn border-[1.5px] border-blue bg-surface px-4 text-[15px] font-medium text-blue transition-colors hover:bg-blue-soft ${FOCUS}`}
           >
             Passer cette étape
           </button>
@@ -383,7 +389,7 @@ export function SeedStep({
           <button
             type="button"
             onClick={onContinue}
-            className="inline-flex min-h-11 items-center gap-2 rounded-card bg-blue px-5 text-base font-medium text-white transition-colors hover:bg-[#1d4ed8]"
+            className={`inline-flex min-h-11 items-center gap-2 rounded-btn bg-blue px-5 text-[15px] font-medium text-white transition-colors hover:bg-blue/90 ${FOCUS}`}
           >
             Continuer
             <ArrowRight size={16} strokeWidth={1.5} aria-hidden />

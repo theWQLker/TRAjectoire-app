@@ -29,8 +29,9 @@ export default async function QuizPage({ searchParams }: { searchParams: Promise
   return (
     <div className="flex min-h-full flex-col">
       <SiteHeader right={<QuitLink />} />
-      <main className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
-        {/* No hero: the seed step opens on its question (redesign 2026-11-24). */}
+      {/* The progress band (bleu nuit) is the quiz's title band: QuizFlow draws it
+          full width, then its own centred column (DESIGN_SPEC_BLEU_NUIT.md §4). */}
+      <main className="w-full flex-1 pb-8">
         <QuizFlow initialAnswers={initialAnswers} />
       </main>
     </div>

@@ -89,7 +89,7 @@ const posted = async (page: Page): Promise<Answers> => JSON.parse(await page.loc
 /** Same answers, key by key (jsonb and the draft keep their own key order). */
 const sameAnswers = (a: Answers, b: Answers) => [...new Set([...Object.keys(a), ...Object.keys(b)])].every((k) => a[k] === b[k]);
 const RESUME_DRAFT = "Reprendre où vous en étiez";
-const pageLabel = (i: number) => `Page ${i + 1} sur ${QUIZ_PAGES.length}`;
+const pageLabel = (i: number) => `Page ${i + 2} sur ${QUIZ_PAGES.length + 1}`;
 
 /** Full run: seed step, every page, the posted answers on the last page. */
 async function fullRun(page: Page, id: string, answers: Answers) {
@@ -107,7 +107,7 @@ async function fullRun(page: Page, id: string, answers: Answers) {
     // Quick-picks stay optional: the page is complete once its scenes are.
     const encore = await page.getByRole("button", { name: /^Encore \d+ réponses?$/ }).count();
     check("« Encore N réponses » gone once every scene is answered", encore === 0, `${id} page ${p.index + 1}`);
-    if (p.index < QUIZ_PAGES.length - 1) await page.getByRole("button", { name: "Continuer", exact: true }).click();
+    if (p.index < QUIZ_PAGES.length - 1) await page.getByRole("button", { name: "Page suivante", exact: true }).click();
   }
   check("the last page offers « Voir mes directions »", await page.getByRole("button", { name: /Voir mes directions/ }).isVisible(), id);
   return posted(page);
@@ -224,7 +224,7 @@ async function main() {
       await answerScene(dp, sid, allFilled[sid]);
       given[sid] = allFilled[sid];
     }
-    await dp.getByRole("button", { name: "Continuer", exact: true }).click();
+    await dp.getByRole("button", { name: "Page suivante", exact: true }).click();
     for (const sid of QUIZ_PAGES[1].sceneIds.slice(0, 2)) {
       await answerScene(dp, sid, allFilled[sid]);
       given[sid] = allFilled[sid];
